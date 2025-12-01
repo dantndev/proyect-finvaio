@@ -86,9 +86,6 @@ function switchDashView(viewName) {
         // Reset styles to default (text-gray-600)
         btn.classList.remove('text-finvaio-600', 'bg-finvaio-50');
         btn.classList.add('text-gray-600');
-        
-        // Remove active class if we were using a utility class
-        // btn.classList.remove('nav-active');
     });
 
     const activeBtn = document.getElementById(`nav-${viewName}`);
@@ -100,6 +97,7 @@ function switchDashView(viewName) {
     // 4. Update Page Title
     const titles = {
         'summary': 'Resumen General',
+        'market': 'Mercado de Pools',
         'portfolio': 'Mis Inversiones',
         'history': 'Historial de Movimientos',
         'goals': 'Metas Financieras',
@@ -112,6 +110,13 @@ function switchDashView(viewName) {
 
     // 5. Close mobile sidebar if open
     closeMobileSidebar();
+
+    // 6. Handle specific view logic
+    if (viewName === 'market') {
+        if (typeof window.renderMarket === 'function') {
+            window.renderMarket();
+        }
+    }
 }
 
 // MOBILE SIDEBAR LOGIC
@@ -132,34 +137,9 @@ function closeMobileSidebar() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebar-overlay');
     
-    // Only apply if we are in mobile mode (check using window width or class presence)
-    // Actually, simply adding 'hidden' back for mobile is enough because lg:flex overrides it on desktop
     if (sidebar) {
-        // Revert to default classes: hidden lg:flex
         sidebar.classList.add('hidden'); 
         sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
-        
-        // Restore lg:flex behavior? 
-        // The class 'hidden' hides it on all screens. 'lg:flex' unhides it on lg screens.
-        // So adding 'hidden' is safe. removing fixed/inset is cleanup.
-        // Tailwind class: "hidden lg:flex"
-        // If we add 'hidden', it is hidden. On lg, 'lg:flex' takes precedence? 
-        // No, 'hidden' usually wins if not overridden by specific breakpoint.
-        // Wait, standard tailwind: `hidden lg:flex` means hidden by default, flex on lg.
-        // If I manually ADD `hidden` via JS, does it break `lg:flex`?
-        // ClassList add works. If `lg:flex` is still there, it should work on resize?
-        // Let's verify. `display: none` (hidden) vs `display: flex` (lg:flex).
-        // If I modify the classList, I should be careful not to break desktop layout.
-        
-        // BETTER STRATEGY:
-        // Toggle a separate class for "mobile open" state, instead of modifying the utility classes directly if possible.
-        // OR simply ensure we reset to the exact string needed.
-        
-        // But for simplicity in vanilla JS:
-        // Sidebar element has `hidden lg:flex`.
-        // To OPEN on mobile: remove `hidden`, add `fixed inset-y-0 left-0 z-50`.
-        // To CLOSE on mobile: add `hidden`, remove `fixed inset-y-0 left-0 z-50`.
-        // This restores `hidden lg:flex` state effectively.
     }
     if (overlay) {
         overlay.classList.add('hidden');

@@ -1,3 +1,7 @@
+// Frontend Configuration
+const API_BASE_URL = window.location.hostname === 'localhost' ? 'https://finvaio-api.onrender.com' : '/api';
+
+// Tailwind Configuration
 tailwind.config = { 
     theme: { 
         extend: { 
