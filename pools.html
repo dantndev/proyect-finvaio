@@ -1,0 +1,460 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Finvaio - Nuestros Pools</title> 
+     
+    <!-- Tailwind CSS --> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+
+    <!-- Tailwind Config -->
+    <script src="js/config.js"></script>
+     
+    <!-- Iconos (FontAwesome) --> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+     
+    <!-- Google Fonts: Inter --> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> 
+ 
+ 
+    <style> 
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f9fafb; /* bg-gray-50 */
+            color: #111827; 
+        } 
+         
+        .fade-in { animation: fadeIn 0.4s ease-in-out; } 
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        } 
+    </style> 
+</head> 
+<body class="antialiased flex flex-col min-h-screen"> 
+ 
+    <!-- NAVBAR --> 
+    <nav class="w-full bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 transition-all duration-300"> 
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> 
+            <div class="flex justify-between items-center h-16"> 
+                 
+                <!-- 1. LEFT SIDE: Logo --> 
+                <div class="flex-1 flex justify-start"> 
+                    <a href="index.html" class="flex-shrink-0 cursor-pointer"> 
+                        <span class="flex items-center gap-2"> 
+                            <i class="fa-solid fa-users-viewfinder text-finvaio-600 text-2xl"></i> 
+                            <span class="font-bold text-xl tracking-tight text-gray-900">Fin<span class="text-finvaio-600">vaio</span></span> 
+                        </span> 
+                    </a> 
+                </div> 
+                 
+                <!-- 2. CENTER SIDE: Desktop Menu Links --> 
+                <div class="hidden md:flex items-center space-x-8"> 
+                    <a href="pools.html" class="text-finvaio-600 hover:text-finvaio-900 font-semibold transition text-sm">Nuestros Pools</a> 
+                    <a href="ranking.html" class="text-gray-500 hover:text-finvaio-600 font-medium transition text-sm">Ranking</a> 
+                    <a href="about.html" class="text-gray-500 hover:text-finvaio-600 font-medium transition text-sm">Nosotros</a> 
+                    <a href="business.html" class="text-finvaio-600 hover:text-finvaio-900 font-semibold transition text-sm flex items-center gap-1"> 
+                        <i class="fa-solid fa-briefcase text-xs"></i> Finvaio Business 
+                    </a> 
+                    <a href="help.html" class="text-gray-500 hover:text-finvaio-600 font-medium transition text-sm">Ayuda</a> 
+                </div> 
+ 
+                <!-- 3. RIGHT SIDE: Buttons (Responsive Fix) --> 
+                <div class="flex-1 flex justify-end items-center"> 
+                    <!-- Contenedor Auth: Visible en móvil (flex) pero controlando hijos --> 
+                    <div id="nav-auth-buttons" class="flex items-center gap-2 md:gap-3"> 
+                        <!-- Entrar: Visible siempre --> 
+                        <a href="login.html" class="text-gray-900 font-medium hover:text-finvaio-600 px-2 py-2 md:px-3 transition text-sm">Entrar</a> 
+                         
+                        <!-- Unirme: Oculto en móvil (hidden), visible en desktop (md:block) --> 
+                        <a href="register.html" class="hidden md:block bg-finvaio-600 hover:bg-finvaio-900 text-white px-5 py-2.5 rounded-full font-medium transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5 text-sm whitespace-nowrap"> 
+                            Unirme al Pool 
+                        </a> 
+                    </div> 
+                     
+                    <!-- User Logged In Menu --> 
+                    <div id="nav-user-menu" class="hidden flex items-center gap-4"> 
+                        <span class="text-sm font-medium text-gray-700">Hola, Camila</span> 
+                        <button onclick="logout()" class="text-gray-400 hover:text-red-500 transition"> 
+                            <i class="fa-solid fa-right-from-bracket"></i> 
+                        </button> 
+                    </div> 
+ 
+                    <!-- Mobile menu button (Burger) --> 
+                    <div class="md:hidden flex items-center ml-3"> 
+                        <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-900 focus:outline-none p-2 rounded-md hover:bg-gray-100 transition"> 
+                            <i class="fa-solid fa-bars text-xl"></i> 
+                        </button> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+ 
+        <!-- Mobile Menu (Hidden by default) --> 
+        <div id="mobile-menu" class="md:hidden bg-white border-b border-gray-100 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 shadow-xl"> 
+            <div class="px-4 pt-2 pb-6 space-y-2"> 
+                <a href="pools.html" class="block px-3 py-3 rounded-lg text-base font-medium text-finvaio-600 bg-gray-50 border-l-4 border-finvaio-600"> 
+                    <i class="fa-solid fa-users-viewfinder w-6 text-center mr-2"></i> Nuestros Pools 
+                </a> 
+                <a href="ranking.html" class="block px-3 py-3 rounded-lg text-base font-medium text-gray-700 hover:text-finvaio-600 hover:bg-gray-50 transition border-l-4 border-transparent hover:border-finvaio-600"> 
+                    <i class="fa-solid fa-trophy w-6 text-center mr-2 text-gray-400"></i> Ranking 
+                </a> 
+                <a href="about.html" class="block px-3 py-3 rounded-lg text-base font-medium text-gray-700 hover:text-finvaio-600 hover:bg-gray-50 transition border-l-4 border-transparent hover:border-finvaio-600"> 
+                    <i class="fa-solid fa-circle-info w-6 text-center mr-2 text-gray-400"></i> Nosotros 
+                </a> 
+                <a href="business.html" class="block px-3 py-3 rounded-lg text-base font-medium text-finvaio-700 hover:bg-finvaio-50 transition border-l-4 border-transparent hover:border-finvaio-600"> 
+                    <i class="fa-solid fa-briefcase w-6 text-center mr-2 text-finvaio-500"></i> Finvaio Business 
+                </a> 
+                 
+                <div class="border-t border-gray-100 my-2 pt-2"></div> 
+                 
+                <a href="help.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-900"> 
+                    Centro de Ayuda 
+                </a> 
+ 
+                <!-- Botón de acción principal en móvil --> 
+                <a href="register.html" class="block w-full mt-4 bg-finvaio-600 hover:bg-finvaio-900 text-white px-5 py-3 rounded-xl font-bold transition shadow-md text-center"> 
+                    Unirme al Pool 
+                </a> 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <!-- MAIN CONTENT --> 
+    <main class="flex-grow fade-in pb-20"> 
+        <!-- Header de Pools --> 
+        <div class="bg-white border-b border-gray-200 pt-24 pb-12 text-center px-4"> 
+            <h1 class="text-4xl font-extrabold text-gray-900">Nuestros Pools de Inversión</h1> 
+            <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto"> 
+                No estás invirtiendo solo. Únete a miles de mexicanos que suman fuerzas para acceder a las mejores tasas del mercado institucional. 
+            </p> 
+        </div> 
+ 
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24"> 
+             
+            <!-- NUEVO: Bloque Educativo "El Dilema Pesos vs Dólares" --> 
+            <div class="bg-indigo-50 border border-indigo-100 rounded-3xl p-8 md:p-12 relative overflow-hidden"> 
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"> 
+                    <div> 
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">El Dilema: ¿Pesos o Dólares?</h2> 
+                        <p class="text-gray-600 mb-6"> 
+                            Una estrategia inteligente no elige uno, <strong>usa los dos</strong>. En Finvaio diversificamos tu portafolio por moneda para blindarte ante cualquier escenario económico. 
+                        </p> 
+                        <div class="grid grid-cols-2 gap-4"> 
+                            <div class="bg-white p-4 rounded-xl shadow-sm"> 
+                                <p class="text-xs text-gray-400 font-bold uppercase mb-1">Fortaleza Local</p> 
+                                <p class="font-bold text-gray-900">Pesos (MXN)</p> 
+                                <p class="text-xs text-green-600 mt-1">Tasas altas (Cetes)</p> 
+                            </div> 
+                            <div class="bg-white p-4 rounded-xl shadow-sm"> 
+                                <p class="text-xs text-gray-400 font-bold uppercase mb-1">Fortaleza Global</p> 
+                                <p class="font-bold text-gray-900">Dólares (USD)</p> 
+                                <p class="text-xs text-blue-600 mt-1">Protección cambiaria</p> 
+                            </div> 
+                        </div> 
+                    </div> 
+                    <div class="hidden md:flex justify-center"> 
+                        <i class="fa-solid fa-scale-balanced text-9xl text-indigo-200"></i> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+            <!-- NIVEL 1: RIESGO BAJO (Wrapper) --> 
+            <div> 
+                <!-- Explicación Educativa Riesgo Bajo (Mejorada UX) --> 
+                <div class="mb-8"> 
+                    <div class="bg-green-100 text-green-700 px-4 py-1.5 rounded-full text-xs font-bold w-fit uppercase tracking-wide mb-3"> 
+                        Nivel 1: Conservador 
+                    </div> 
+                    <div class="border-l-4 border-green-300 pl-5"> 
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">¿Qué significa Riesgo Bajo?</h3> 
+                        <p class="text-gray-600 text-base leading-relaxed"> 
+                            Prioridad: <strong>No perder.</strong> Tu dinero crece lento pero seguro, sin sustos. Es ideal para tu fondo de emergencia o dinero que necesitarás pronto. 
+                        </p> 
+                    </div> 
+                </div> 
+ 
+                <!-- POOL 1: SEMILLA (Detailed) --> 
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex flex-col md:flex-row"> 
+                    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-green-50 to-white"> 
+                        <div class="flex flex-wrap items-center gap-3 mb-6"> 
+                            <div class="inline-flex items-center gap-2"> 
+                                <div class="h-10 w-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"> 
+                                    <i class="fa-solid fa-seedling"></i> 
+                                </div> 
+                                <span class="text-green-700 font-bold tracking-wide uppercase text-sm">Pool Semilla</span> 
+                            </div> 
+                            <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded border border-gray-200">🛡️ 100% Pesos (MXN)</span> 
+                        </div> 
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">La Base Sólida</h2> 
+                        <p class="text-lg text-gray-600 mb-6"> 
+                            Tu puerta de entrada. Invertimos exclusivamente en Deuda Gubernamental (Cetes y Bonos respaldados por el Tesoro). Es la forma más segura de proteger tu dinero contra la inflación en pesos. 
+                        </p> 
+                         
+                        <div class="space-y-4 mb-8"> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-green-600"><i class="fa-solid fa-user-tie"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">Administrado por Algoritmos</h4> 
+                                    <p class="text-sm text-gray-500">Rebalanceo automático diario sin intervención humana para minimizar costos.</p> 
+                                </div> 
+                            </div> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-green-600"><i class="fa-solid fa-users"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">La fuerza de 12,403 personas</h4> 
+                                    <p class="text-sm text-gray-500">Imagina el <strong>Auditorio Nacional lleno</strong> invirtiendo contigo.</p> 
+                                </div> 
+                            </div> 
+                        </div> 
+ 
+                        <div class="flex items-center justify-between border-t border-gray-200 pt-6"> 
+                            <div> 
+                                <p class="text-sm text-gray-400 font-bold uppercase">Total Generado</p> 
+                                <p class="text-2xl font-bold text-gray-900">$4.5 Millones <span class="text-xs font-normal text-gray-400">MXN</span></p> 
+                            </div> 
+                            <a href="register.html" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-bold transition shadow-lg inline-block"> 
+                                Entrar al Pool 
+                            </a> 
+                        </div> 
+                    </div> 
+                    <!-- Visual Side Pool 1 --> 
+                    <div class="md:w-1/2 bg-green-900 relative p-8 flex items-center justify-center overflow-hidden"> 
+                        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div> 
+                        <!-- Abstract Visual: Graph rising --> 
+                        <div class="relative z-10 text-center text-white"> 
+                            <div class="text-6xl mb-4 font-bold opacity-20">11.5%</div> 
+                            <p class="text-lg font-medium opacity-80">Rendimiento Anual Promedio</p> 
+                            <div class="mt-8 h-32 w-64 bg-white/10 rounded-xl mx-auto backdrop-blur-sm border border-white/20 flex items-end px-4 pb-4 gap-2"> 
+                                <div class="w-1/5 bg-green-400/50 h-[40%] rounded-t"></div> 
+                                <div class="w-1/5 bg-green-400/60 h-[55%] rounded-t"></div> 
+                                <div class="w-1/5 bg-green-400/70 h-[65%] rounded-t"></div> 
+                                <div class="w-1/5 bg-green-400/80 h-[80%] rounded-t"></div> 
+                                <div class="w-1/5 bg-green-400 h-[95%] rounded-t shadow-[0_0_15px_rgba(74,222,128,0.5)]"></div> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+            <!-- NIVEL 2: RIESGO MEDIO (Wrapper) --> 
+            <div> 
+                <!-- Explicación Educativa Riesgo Medio (Mejorada UX) --> 
+                <div class="mb-8"> 
+                    <div class="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold w-fit uppercase tracking-wide mb-3"> 
+                        Nivel 2: Moderado 
+                    </div> 
+                    <div class="border-l-4 border-blue-300 pl-5"> 
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">¿Qué significa Riesgo Medio?</h3> 
+                        <p class="text-gray-600 text-base leading-relaxed"> 
+                            Prioridad: <strong>Balance.</strong> Buscas ganar más que la inflación aceptando pequeños altibajos. Ideal para metas a mediano plazo (1 a 3 años), como un viaje o un auto. 
+                        </p> 
+                    </div> 
+                </div> 
+ 
+                <!-- POOL 2: IMPULSO (Detailed) --> 
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-finvaio-200 flex flex-col md:flex-row-reverse transform hover:scale-[1.01] transition-transform duration-500"> 
+                    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-gradient-to-bl from-blue-50 to-white"> 
+                        <div class="flex flex-wrap items-center gap-3 mb-6"> 
+                            <div class="inline-flex items-center gap-2"> 
+                                <div class="h-10 w-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"> 
+                                    <i class="fa-solid fa-rocket"></i> 
+                                </div> 
+                                <span class="text-blue-700 font-bold tracking-wide uppercase text-sm">Pool Impulso</span> 
+                            </div> 
+                            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2 py-1 rounded border border-blue-100">🌎 Diversificación Global (USD/MXN)</span> 
+                        </div> 
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">El Motor de Crecimiento</h2> 
+                        <p class="text-lg text-gray-600 mb-6"> 
+                            El favorito de la comunidad. Combinamos la estabilidad de los Bonos locales con el crecimiento de las 500 empresas más grandes de EE.UU. (S&P 500), dándote exposición al dólar sin salir de México. 
+                        </p> 
+                         
+                        <div class="space-y-4 mb-8"> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-blue-600"><i class="fa-solid fa-briefcase"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">Gestión Institucional</h4> 
+                                    <p class="text-sm text-gray-500">Estrategias basadas en ETFs de gigantes como <strong>BlackRock</strong> y <strong>Vanguard</strong>.</p> 
+                                </div> 
+                            </div> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-blue-600"><i class="fa-solid fa-users"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">La fuerza de 28,150 personas</h4> 
+                                    <p class="text-sm text-gray-500">Suficiente gente para llenar un <strong>Estadio de Béisbol</strong> profesional.</p> 
+                                </div> 
+                            </div> 
+                        </div> 
+ 
+                        <div class="flex items-center justify-between border-t border-gray-200 pt-6"> 
+                            <div> 
+                                <p class="text-sm text-gray-400 font-bold uppercase">Total Generado</p> 
+                                <p class="text-2xl font-bold text-gray-900">$12.8 Millones <span class="text-xs font-normal text-gray-400">MXN</span></p> 
+                            </div> 
+                            <a href="register.html" class="bg-finvaio-600 hover:bg-finvaio-700 text-white px-6 py-3 rounded-xl font-bold transition shadow-lg inline-block"> 
+                                Entrar al Pool 
+                            </a> 
+                        </div> 
+                    </div> 
+                    <!-- Visual Side Pool 2 --> 
+                    <div class="md:w-1/2 bg-finvaio-900 relative p-8 flex items-center justify-center overflow-hidden"> 
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%233b82f6\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div> 
+                        <div class="relative z-10 text-center text-white"> 
+                            <div class="text-6xl mb-4 font-bold text-blue-400">14.2%</div> 
+                            <p class="text-lg font-medium opacity-90">Rendimiento Histórico</p> 
+                            <div class="mt-6 flex justify-center gap-4 opacity-70 grayscale hover:grayscale-0 transition-all duration-500"> 
+                                <!-- Logos simbolic --> 
+                                <span class="bg-white/20 p-2 rounded text-xs font-bold">S&P 500</span> 
+                                <span class="bg-white/20 p-2 rounded text-xs font-bold">UDIBONOS</span> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+            <!-- NIVEL 3: RIESGO ALTO (Wrapper) --> 
+            <div> 
+                <!-- Explicación Educativa Riesgo Alto (Mejorada UX) --> 
+                <div class="mb-8"> 
+                    <div class="bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full text-xs font-bold w-fit uppercase tracking-wide mb-3"> 
+                        Nivel 3: Agresivo 
+                    </div> 
+                    <div class="border-l-4 border-purple-300 pl-5"> 
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">¿Qué significa Riesgo Alto?</h3> 
+                        <p class="text-gray-600 text-base leading-relaxed"> 
+                            Prioridad: <strong>Multiplicar.</strong> Inviertes en el futuro. Puede haber caídas fuertes temporales, pero es donde se genera verdadera riqueza a largo plazo (+5 años). 
+                        </p> 
+                    </div> 
+                </div> 
+ 
+                <!-- POOL 3: UNICORNIO (Detailed) --> 
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex flex-col md:flex-row"> 
+                    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-purple-50 to-white"> 
+                        <div class="flex flex-wrap items-center gap-3 mb-6"> 
+                            <div class="inline-flex items-center gap-2"> 
+                                <div class="h-10 w-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center"> 
+                                    <i class="fa-solid fa-gem"></i> 
+                                </div> 
+                                <span class="text-purple-700 font-bold tracking-wide uppercase text-sm">Pool Unicornio</span> 
+                            </div> 
+                            <span class="bg-purple-50 text-purple-700 text-xs font-bold px-2 py-1 rounded border border-purple-100">🇺🇸 100% Dolarizado</span> 
+                        </div> 
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">El Salto Cuántico</h2> 
+                        <p class="text-lg text-gray-600 mb-6"> 
+                            Para los visionarios. Invertimos 100% en Renta Variable Global (Tech, IA, Energía) en dólares. Si el peso baja, tu inversión sube automáticamente por el tipo de cambio. 
+                        </p> 
+                         
+                        <div class="space-y-4 mb-8"> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-purple-600"><i class="fa-solid fa-magnifying-glass-chart"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">Selección Activa</h4> 
+                                    <p class="text-sm text-gray-500">Nuestro comité audita a las gestoras de VC para encontrar las "Next Big Things".</p> 
+                                </div> 
+                            </div> 
+                            <div class="flex items-start gap-4"> 
+                                <div class="mt-1 text-purple-600"><i class="fa-solid fa-users"></i></div> 
+                                <div> 
+                                    <h4 class="font-bold text-gray-900">La fuerza de 4,200 personas</h4> 
+                                    <p class="text-sm text-gray-500">Un grupo exclusivo, equivalente a <strong>10 salas de cine IMAX</strong> llenas.</p> 
+                                </div> 
+                            </div> 
+                        </div> 
+ 
+                        <div class="flex items-center justify-between border-t border-gray-200 pt-6"> 
+                            <div> 
+                                <p class="text-sm text-gray-400 font-bold uppercase">Total Generado</p> 
+                                <p class="text-2xl font-bold text-gray-900">$3.2 Millones <span class="text-xs font-normal text-gray-400">MXN</span></p> 
+                            </div> 
+                            <a href="register.html" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-bold transition shadow-lg inline-block"> 
+                                Entrar al Pool 
+                            </a> 
+                        </div> 
+                    </div> 
+                    <!-- Visual Side Pool 3 --> 
+                    <div class="md:w-1/2 bg-purple-900 relative p-8 flex items-center justify-center overflow-hidden"> 
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div> 
+                        <div class="relative z-10 text-center text-white"> 
+                            <div class="text-6xl mb-4 font-bold text-purple-300">18.4%</div> 
+                            <p class="text-lg font-medium opacity-90">Rendimiento Objetivo</p> 
+                            <div class="mt-8 relative"> 
+                                <i class="fa-solid fa-microchip text-6xl text-purple-400/30 animate-pulse absolute top-0 left-1/2 -translate-x-1/2"></i> 
+                                <i class="fa-solid fa-bolt text-4xl text-yellow-400/30 absolute -top-4 right-10"></i> 
+                                <i class="fa-solid fa-cloud text-4xl text-blue-400/30 absolute bottom-0 left-10"></i> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+        </div> 
+    </main> 
+ 
+    <!-- FOOTER EXTENDIDO --> 
+    <footer id="main-footer" class="bg-gray-900 text-white mt-auto"> 
+        <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8"> 
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-800 pb-12 mb-8"> 
+                <!-- Col 1 Brand --> 
+                <div class="col-span-1 md:col-span-1"> 
+                    <span class="flex items-center gap-2 mb-4"> 
+                        <i class="fa-solid fa-users-viewfinder text-finvaio-600 text-2xl"></i> 
+                        <span class="font-bold text-xl tracking-tight text-white">Fin<span class="text-finvaio-600">vaio</span></span> 
+                    </span> 
+                    <p class="text-gray-400 text-sm">La primera plataforma de inversión colectiva automatizada de Latinoamérica.</p> 
+                </div> 
+                <!-- Col 2 --> 
+                <div> 
+                    <h3 class="text-sm font-semibold leading-6 text-white mb-4">Producto</h3> 
+                    <ul role="list" class="space-y-3 text-sm text-gray-400"> 
+                        <li><a href="pools.html" class="hover:text-white transition">Nuestros Pools</a></li> 
+                        <li><a href="ranking.html" class="hover:text-white transition">Ranking</a></li> 
+                        <li><a href="business.html" class="hover:text-white transition">Finvaio Business</a></li> 
+                        <li><a href="index.html" class="hover:text-white transition">Simulador de Inversión</a></li> 
+                    </ul> 
+                </div> 
+                <!-- Col 3 --> 
+                <div> 
+                    <h3 class="text-sm font-semibold leading-6 text-white mb-4">Compañía</h3> 
+                    <ul role="list" class="space-y-3 text-sm text-gray-400"> 
+                        <li><a href="about.html" class="hover:text-white transition">Nosotros</a></li> 
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li> 
+                        <li><a href="#" class="hover:text-white transition">Prensa</a></li> 
+                        <li><a href="#" class="hover:text-white transition">Empleo</a></li> 
+                    </ul> 
+                </div> 
+                <!-- Col 4 --> 
+                <div> 
+                    <h3 class="text-sm font-semibold leading-6 text-white mb-4">Legal</h3> 
+                    <ul role="list" class="space-y-3 text-sm text-gray-400"> 
+                        <li><a href="#" class="hover:text-white transition">Términos de uso</a></li> 
+                        <li><a href="#" class="hover:text-white transition">Política de privacidad</a></li> 
+                        <li><a href="#" class="hover:text-white transition">Contrato de adhesión</a></li> 
+                        <li class="flex items-center gap-2 text-finvaio-500 font-bold"><i class="fa-solid fa-building-columns"></i> Supervisado CNBV</li> 
+                        <li class="flex items-center gap-2 text-gray-400 font-bold text-xs"><i class="fa-solid fa-certificate"></i> Hecho en México</li> 
+                    </ul> 
+                </div> 
+            </div> 
+             
+            <div class="flex justify-between items-center"> 
+                <p class="text-xs leading-5 text-gray-500">&copy; 2023 Finvaio S.A. de C.V., Institución de Tecnología Financiera. Todos los derechos reservados.</p> 
+                <div class="flex space-x-6"> 
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-facebook text-xl"></i></a> 
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-twitter text-xl"></i></a> 
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-instagram text-xl"></i></a> 
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-linkedin text-xl"></i></a> 
+                </div> 
+            </div> 
+ 
+            <!-- LEGAL DISCLAIMER --> 
+            <div class="mt-12 border-t border-gray-800 pt-8 text-[10px] leading-relaxed text-gray-600 text-justify space-y-3"> 
+                <p> 
+                    <strong>Finvaio S.A. de C.V., Institución de Tecnología Financiera</strong> ("Finvaio"), es una entidad financiera autorizada, regulada y supervisada por la Comisión Nacional Bancaria y de Valores ("CNBV"). 
+                </p> 
+            </div> 
+        </div> 
+    </footer> 
+ 
+    <script src="js/common.js"></script>
+</body> 
+</html>
